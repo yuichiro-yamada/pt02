@@ -20,4 +20,15 @@ class Review extends Model
     {
         return $this->belongsTo(Product::class);
     }
+    public function scopeReviewSearch($query,$keyword)
+    {
+        if(!empty($keyword)){
+            $query->where('title','like','%'.$keyword.'%')
+            ->orWhere('content', 'like', '%' . $keyword . '%')
+                 ->orWhereHas('product', fn($q) => 
+                     $q->where('product_name', 'like', "%{$keyword}%")
+                 );
+        }
+        return $query;
+    }
 }

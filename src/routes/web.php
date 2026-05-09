@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReviewlistController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('auth')->group(function(){
+    Route::get('/',[ReviewlistController::class,'index']);
+    Route::get('/search',[ReviewlistController::class,'search']);
+    Route::get('/index',[ReviewlistController::class,'index']);
+    Route::get('/register',[ReviewlistController::class,'register'])->middleware('admin');
 });
